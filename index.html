@@ -56,8 +56,8 @@ nav a:hover{color:#fff}
 .b-sm{padding:10px 16px;font-size:18px;box-shadow:none}
 
 /* ===== MOTOR SAHNESİ ===== */
-#build{position:relative;height:640vh;background:var(--ink);color:#fff}
-.stage{position:sticky;top:0;height:100vh;overflow:hidden}
+#build{position:relative;background:var(--ink);color:#fff}
+.stage{position:relative;height:calc(100vh - 100px);min-height:620px;overflow:hidden}
 .stage:before{content:"";position:absolute;inset:0;background:radial-gradient(55% 60% at 60% 55%,rgba(208,20,28,.22),transparent 70%),radial-gradient(circle at 1px 1px,rgba(255,255,255,.07) 1px,transparent 1.5px) 0 0/26px 26px}
 .bigword{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:900 min(34vw,520px)/.8 "Big Shoulders Display";color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.06);white-space:nowrap;pointer-events:none}
 #eng{position:absolute;inset:0;width:100%;height:100%}
@@ -77,8 +77,14 @@ nav a:hover{color:#fff}
 .cap p{font-size:16.5px;color:#c7cad1}
 .cap .bar{height:3px;background:#2a2c31;margin-top:18px;border-radius:3px;overflow:hidden}
 .cap .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--yel))}
-.bom{position:absolute;right:max(24px,calc((100vw - 1180px)/2 + 24px));top:50%;transform:translateY(-50%);z-index:3;font:500 12.5px "IBM Plex Mono";color:#5d626b;opacity:0;transition:opacity .4s}
+.bom{position:absolute;right:max(24px,calc((100vw - 1180px)/2 + 24px));bottom:7vh;z-index:3;font:500 12.5px "IBM Plex Mono";color:#5d626b;width:250px}
 .bom .h{color:var(--yel);letter-spacing:.14em;font-size:11px;margin-bottom:8px}
+.bom .stat{margin-top:14px;padding-top:12px;border-top:1px solid #2a2c31;font-size:11.5px;letter-spacing:.12em;color:#9aa0a9;display:flex;gap:8px;align-items:center}
+.bom .stat i{width:8px;height:8px;border-radius:50%;background:var(--yel);flex-shrink:0}
+.bom .stat.run{color:#4ade80}.bom .stat.run i{background:#4ade80;box-shadow:0 0 10px #4ade80;animation:bl 1s infinite}
+.pill{position:absolute;top:16px;left:50%;transform:translateX(-50%);z-index:4;display:none;align-items:center;gap:8px;background:rgba(13,14,16,.8);border:1px solid #2a2c31;border-radius:30px;padding:7px 14px;font:700 11px "IBM Plex Mono";letter-spacing:.12em;color:#c7cad1;white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--yel)}
+.pill.run{color:#4ade80}.pill.run i{background:#4ade80;box-shadow:0 0 10px #4ade80}
 .bom div{display:flex;gap:12px;align-items:center;padding:6px 0;transition:color .3s}
 .bom div.p:before{content:"";width:9px;height:9px;border:1.5px solid currentColor;border-radius:2px;transition:background .3s}
 .bom div.on{color:#e9ebee}.bom div.on:before{background:var(--yel);border-color:var(--yel)}
@@ -245,7 +251,11 @@ footer b{color:#fff}
  .intro{top:auto;bottom:14vh;transform:none}
  .intro h1{font-size:62px}
  .intro p{font-size:16px}
- .cap{bottom:13vh}.cap h3{font-size:40px}
+ .pill{display:flex}.stage{height:auto;min-height:0;padding-top:min(58svh,470px)}
+ #eng{height:min(58svh,470px);bottom:auto}
+ .stage:after{display:none!important}
+ .intro{position:relative!important;left:auto;top:auto!important;bottom:auto!important;transform:none!important;padding:0 20px 44px;max-width:none}
+ .bigword{top:29svh}
  .done{bottom:13vh}
  .tags{grid-template-columns:1fr}
  .vrow{grid-template-columns:1fr}
@@ -277,10 +287,8 @@ footer b{color:#fff}
       <p>Mikey's shop has been taking engines apart and putting them back together on Almeda Rd since 1987. <b>We tell you what's wrong. We fix what's broken. That's it.</b></p>
       <div class="row"><a class="btn b-red" href="tel:+17135232886"><svg class="i" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call Mikey</a><a class="btn b-ghost" href="#visit">Find the shop</a></div>
     </div>
-    <div class="scrollhint" id="hint">Scroll to build the engine<i></i></div>
-    <div class="cap" id="cap"><div class="n" id="capN">STEP 01 / 08</div><h3 id="capH">Crankshaft</h3><p id="capP"></p><div class="bar"><i id="capBar"></i></div></div>
+    <div class="pill" id="pill"><i></i><span id="pillT">ASSEMBLING</span></div>
     <div class="bom" id="bom"></div>
-    <div class="done" id="done"><div class="rpm"><i></i>ENGINE RUNNING</div><div class="bs">Fixed right. <span>Running strong.</span></div><p>That's how a shop lasts on the same corner for decades.</p><a class="btn b-red" href="tel:+17135232886">Call (713) 523-2886</a></div>
   </div>
 </section>
 
@@ -433,26 +441,26 @@ footer b{color:#fff}
     ["Belt, pulleys & fan","Electrical, A/C, cooling. Foreign and domestic."],
     ["Oil pan & flywheel","Sealed up and ready. Fixed right the first time."]];
   const bom=document.getElementById("bom");bom.innerHTML='<div class="h">PARTS LIST · V8</div>'+STEPS.map(s=>'<div class="p">'+s[0]+"</div>").join("");
-  const bomEls=[...bom.querySelectorAll(".p")],cap=document.getElementById("cap"),capN=document.getElementById("capN"),capH=document.getElementById("capH"),capP=document.getElementById("capP"),bar=document.getElementById("capBar"),intro=document.getElementById("intro"),hint=document.getElementById("hint"),done=document.getElementById("done"),big=document.getElementById("bigword");
-  let cur=-1;
-  function setP(p){
+  bom.insertAdjacentHTML("beforeend",'<div class="stat" id="stat"><i></i><span id="statT">ASSEMBLING</span></div>');
+  const bomEls=[...bom.querySelectorAll(".p")],stat=document.getElementById("stat"),statT=document.getElementById("statT"),pill=document.getElementById("pill"),pillT=document.getElementById("pillT"),big=document.getElementById("bigword");
+  function setP(p,mode){
     window.__engine&&window.__engine.set(p);
-    const io=Math.min(1,p/0.05),mob=innerWidth<700;
-    intro.style.opacity=1-io;intro.style.transform=mob?`translateY(${-io*40}px)`:`translateY(calc(-50% - ${io*40}px))`;intro.style.pointerEvents=io>.5?"none":"auto";hint.style.opacity=1-Math.min(1,p/0.03);
-    cap.style.opacity=(p<0.05||p>0.93)?0:1;bom.style.opacity=(p<0.04||p>0.93)?0:1;
-    const s=Math.max(0,Math.min(7,Math.floor(p*8.3)));
-    if(s!==cur){cur=s;capN.textContent="STEP "+String(s+1).padStart(2,"0")+" / 08";capH.textContent=STEPS[s][0];capP.textContent=STEPS[s][1];window.gsap&&gsap.fromTo([capH,capP],{y:14,opacity:0},{y:0,opacity:1,duration:.4,stagger:.05,overwrite:true})}
-    bar.style.width=Math.max(0,Math.min(100,(p*8.3-s)*100))+"%";
     bomEls.forEach((e,i)=>e.classList.toggle("on",i<p*8.3-.5));
-    const d=p>0.95;done.style.opacity=d?1:0;done.classList.toggle("on",d);
-    big.style.transform=`translate(-50%,-50%) scale(${1+p*.15})`;big.style.opacity=1-p*.6;
+    const n=Math.max(1,Math.min(8,Math.ceil(p*8.3)));
+    const t=mode==="run"?"ENGINE RUNNING":mode==="apart"?"TAKING IT APART":"ASSEMBLING · "+n+"/8 · "+STEPS[n-1][0].toUpperCase();
+    statT.textContent=t;pillT.textContent=mode==="asm"?"ASSEMBLING · "+n+"/8":t;
+    stat.classList.toggle("run",mode==="run");pill.classList.toggle("run",mode==="run");
+    big.style.transform=`translate(-50%,-50%) scale(${1+p*.12})`;big.style.opacity=1-p*.5;
   }
-  window.__setP=setP;
-  if(!window.gsap||matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.remove("js");setTimeout(()=>setP(1),400);return}
+  /* döngü: 8 sn birleş, 3.5 sn çalış, 2.5 sn ayrıl */
+  const A1=8,A2=3.5,A3=2.5,T=A1+A2+A3,t0=performance.now();
+  (function loop(now){const t=((now-t0)/1000)%T;let p,m;
+    if(t<A1){p=t/A1;m="asm"}else if(t<A1+A2){p=1;m="run"}else{const k=(t-A1-A2)/A3;p=1-k*k*(3-2*k);m="apart"}
+    setP(p,m);requestAnimationFrame(loop)})(t0);
+  if(!window.gsap||matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.remove("js");return}
   gsap.registerPlugin(ScrollTrigger);
   const lenis=new Lenis({lerp:.09});lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
   document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{const t=a.getAttribute("href");if(t.length>1&&document.querySelector(t)){e.preventDefault();lenis.scrollTo(t,{offset:-68})}}));
-  ScrollTrigger.create({trigger:"#build",start:"top top",end:"bottom bottom",onUpdate:s=>setP(s.progress)});setP(0);
   gsap.from("#intro > *",{y:30,opacity:0,duration:.9,stagger:.1,ease:"power3.out",delay:.15,clearProps:"transform"});
   ScrollTrigger.batch(".up",{start:"top 88%",onEnter:els=>gsap.to(els,{opacity:1,y:0,duration:.85,stagger:.08,ease:"power3.out",overwrite:true})});
   ScrollTrigger.create({trigger:"#desk",start:"top 55%",once:true,onEnter(){const r=window.__gauge,o={v:90};gsap.to(o,{v:140,duration:2.4,ease:"power2.inOut",onUpdate(){r.value=Math.round(o.v);r.dispatchEvent(new Event("input"))}})}});

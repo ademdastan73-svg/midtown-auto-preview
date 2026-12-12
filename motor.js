@@ -354,12 +354,11 @@ R.setAnimationLoop((now) => {
   mx += (tx - mx) * 0.04; my += (ty - my) * 0.04;
   const W = cv.clientWidth, H = cv.clientHeight, mob = W < 700;
   const az = 0.62 + Math.sin(now * 0.00012) * 0.18 + mx * 0.5 + (running ? now * 0.00009 : 0), el = 0.42 - my * 0.12;
-  const rad = (mob ? 19 : 15.5) - prog * (mob ? 3.5 : 3.6) + Math.max(0, (prog - 0.88) / 0.12) * 1.2;
+  const rad = (mob ? 15.5 : 15.5) - prog * (mob ? 3.2 : 3.4);
   C.position.set(Math.sin(az) * Math.cos(el) * rad, Math.sin(el) * rad + 0.3, Math.cos(az) * Math.cos(el) * rad);
   C.lookAt(0, mob ? 0.1 : 0.45, 0);
-  const intro = Math.max(0, 1 - prog / 0.06);
-  shift += ((mob ? 0 : W * (0.16 * intro + 0.09 * (1 - intro) * Math.max(0, 1 - Math.max(0, (prog - 0.88) / 0.12)))) - shift) * 0.08;
-  const lift = mob ? H * (0.26 * intro + 0.14 * (1 - intro)) : H * 0.15 * Math.max(0, (prog - 0.88) / 0.12);
+  shift += ((mob ? 0 : W * 0.14) - shift) * 0.08;
+  const lift = mob ? H * 0.03 : H * 0.02;
   C.setViewOffset(W, H, -shift, lift, W, H);
   shadow.material.opacity = 0.4 + prog * 0.6;
   R.render(S, C);
